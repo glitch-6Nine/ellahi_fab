@@ -1,0 +1,3429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ellahi Fabrics — Premium Textile Manufacturer & Exporter | Multan, Pakistan</title>
+  
+  
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <style>
+    /* ============================================================
+   ROOT & RESET
+   ============================================================ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* Official Palette */
+      --navy: #1A2A40;
+      --gray: #4A4A4A;
+      --emerald: #2E7D32;
+      --white: #FFFFFF;
+      --beige: #D9CBA3;
+
+      /* Base Variables (Dark Mode Default) */
+      --bg: #0B111A; /* Slightly darker navy */
+      --bg2: #1A2A40; /* Navy */
+      --bg3: #243B55;
+      --bg4: #2D4B6D;
+      --gold: var(--emerald);
+      --gold-light: #388E3C;
+      --gold-dim: rgba(46, 125, 50, 0.15);
+      --gold-border: rgba(46, 125, 50, 0.25);
+      --line: rgba(255, 255, 255, 0.1);
+      --text: var(--white);
+      --text-muted: #CBD5E1;
+      --text-dim: #94A3B8;
+      --inv-text: var(--white); /* Text on accent */
+      
+      /* Typography */
+      --font-heading: 'Montserrat', sans-serif;
+      --font-body: 'Lora', serif;
+      --font-ui: 'Roboto', sans-serif;
+      
+      --transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="light"] {
+      --bg: #F8FAFC;
+      --bg2: #FFFFFF;
+      --bg3: #F1F5F9;
+      --bg4: #E2E8F0;
+      --line: rgba(26, 42, 64, 0.08);
+      --text: var(--navy);
+      --text-muted: #475569;
+      --text-dim: #64748B;
+      --inv-text: var(--white);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: var(--font-body);
+      cursor: pointer;
+      border: none;
+    }
+
+    /* ============================================================
+   PAGE SYSTEM
+   ============================================================ */
+    .page {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ============================================================
+   TOPBAR
+   ============================================================ */
+    .topbar {
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      padding: 8px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .topbar-contacts {
+      display: flex;
+      gap: 28px;
+    }
+
+    .topbar-contact {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .topbar-contact svg {
+      width: 13px;
+      height: 13px;
+      opacity: 0.5;
+    }
+
+    .topbar-address {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .topbar-address svg {
+      width: 13px;
+      height: 13px;
+      opacity: 0.5;
+    }
+
+    /* ============================================================
+   NAVBAR
+   ============================================================ */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--bg);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .nav-logo-mark {
+      width: 40px;
+      height: 40px;
+      background: var(--gold);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--inv-text);
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-text {
+      line-height: 1.2;
+    }
+
+    .nav-logo-name {
+      font-family: var(--font-heading);
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--text);
+    }
+
+    .nav-logo-img {
+      height: 38px;
+      width: auto;
+    }
+
+    .nav-logo-tagline {
+      font-size: 8px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    .nav-link {
+      position: relative;
+      padding: 0 16px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-link.active-nav {
+      color: var(--gold);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 16px;
+      right: 16px;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform var(--transition);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active-nav::after {
+      transform: scaleX(1);
+    }
+
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .nav-dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #0c0c0c;
+      border: 1px solid var(--line);
+      min-width: 210px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all var(--transition);
+      z-index: 100;
+    }
+
+    .nav-dropdown:hover .nav-dropdown-menu {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateY(0);
+    }
+
+    .nav-dropdown-item {
+      display: block;
+      padding: 11px 18px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 1px solid var(--line);
+      transition: all var(--transition);
+    }
+
+    .nav-dropdown-item:last-child {
+      border-bottom: none;
+    }
+
+    .nav-dropdown-item:hover {
+      background: var(--gold-dim);
+      color: var(--gold);
+      padding-left: 24px;
+    }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--inv-text);
+      padding: 9px 22px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: background var(--transition);
+      margin-left: 16px;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold-light);
+    }
+
+    /* ============================================================
+   TICKER
+   ============================================================ */
+    .ticker {
+      background: var(--gold);
+      padding: 9px 0;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 52px;
+      animation: ticker 22s linear infinite;
+      white-space: nowrap;
+    }
+
+    @keyframes ticker {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .ticker-item {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--inv-text);
+    }
+
+    .ticker-sep {
+      opacity: 0.4;
+    }
+
+    /* ============================================================
+   SECTION UTILITIES
+   ============================================================ */
+    .section {
+      padding: 88px 48px;
+    }
+
+    .section-sm {
+      padding: 60px 48px;
+    }
+
+    .section-tag {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-tag::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 400;
+      line-height: 1.12;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.8;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .gold-line {
+      width: 44px;
+      height: 2px;
+      background: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    /* ============================================================
+   BUTTONS
+   ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-ui);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 12px 28px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all var(--transition);
+      border: none;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--inv-text);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+    }
+
+    .btn-outline:hover {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+    }
+
+    /* ============================================================
+   PAGE HERO / BREADCRUMB
+   ============================================================ */
+    .page-hero {
+      position: relative;
+      height: 280px;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 48px 40px;
+      overflow: hidden;
+      background: var(--bg2);
+    }
+
+    .page-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.2;
+      filter: grayscale(60%);
+    }
+
+    .page-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(9, 9, 9, 0.95) 0%, rgba(9, 9, 9, 0.3) 100%);
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(36px, 5vw, 60px);
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 10px;
+    }
+
+    .breadcrumb span {
+      color: var(--gold);
+    }
+
+    /* ============================================================
+   HOMEPAGE — HERO
+   ============================================================ */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 480px;
+      min-height: calc(100vh - 110px);
+      max-height: 820px;
+    }
+
+    .hero-left {
+      padding: 80px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg2);
+    }
+
+    .hero-left::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('images/slider-main-home-1.jpg') center/cover no-repeat;
+      opacity: 0.1;
+      filter: grayscale(40%);
+    }
+
+    .hero-left-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-border);
+      padding: 6px 14px;
+      border-radius: 2px;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 32px;
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: scale(0.8)
+      }
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(48px, 5.5vw, 76px);
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--text);
+      margin-bottom: 28px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      line-height: 1.85;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin-bottom: 44px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 56px;
+    }
+
+    .hero-metrics {
+      display: flex;
+      gap: 40px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+    }
+
+    .hero-metric-val {
+      font-family: var(--font-heading);
+      font-size: 36px;
+      font-weight: 400;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .hero-metric-label {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 5px;
+    }
+
+    .hero-right {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--bg4);
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--bg2);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      filter: grayscale(30%) brightness(0.65);
+    }
+
+    .hero-card:hover img {
+      transform: scale(1.07);
+      filter: grayscale(0%) brightness(0.7);
+    }
+
+    .hero-card-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 24px 18px 16px;
+      background: linear-gradient(to top, rgba(9, 9, 9, 0.9) 0%, transparent 100%);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text);
+      transition: color var(--transition);
+    }
+
+    .hero-card:hover .hero-card-label {
+      color: var(--gold);
+    }
+
+    .hero-card-num {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.35);
+      letter-spacing: 0.08em;
+    }
+
+    /* ============================================================
+   HOMEPAGE — PRODUCT SECTION
+   ============================================================ */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--bg4);
+      border: 1px solid var(--bg4);
+    }
+
+    .product-card {
+      background: var(--bg2);
+      padding: 36px 28px;
+      cursor: pointer;
+      transition: background var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.4s ease;
+    }
+
+    .product-card:hover {
+      background: var(--bg3);
+    }
+
+    .product-card:hover::before {
+      width: 100%;
+    }
+
+    .product-card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 2px;
+      margin-bottom: 24px;
+      filter: grayscale(40%) brightness(0.8);
+      transition: filter var(--transition);
+    }
+
+    .product-card:hover .product-card-img {
+      filter: grayscale(0%) brightness(0.9);
+    }
+
+    .product-card-num {
+      font-size: 10px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    .product-card-title {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .product-card-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .product-card-link {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: gap var(--transition);
+    }
+
+    .product-card:hover .product-card-link {
+      gap: 12px;
+    }
+
+    /* ============================================================
+   HOMEPAGE — ABOUT STRIP
+   ============================================================ */
+    .about-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: var(--bg2);
+    }
+
+    .about-strip-left {
+      padding: 80px 60px;
+    }
+
+    .about-strip-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(30%) brightness(0.75);
+      min-height: 400px;
+    }
+
+    .about-strip-text {
+      font-size: 14px;
+      line-height: 1.9;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    /* ============================================================
+   HOMEPAGE — WHY US
+   ============================================================ */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--bg4);
+    }
+
+    .why-card {
+      background: var(--bg2);
+      padding: 44px 40px;
+      transition: background var(--transition);
+    }
+
+    .why-card:hover {
+      background: var(--bg3);
+    }
+
+    .why-card.gold-card {
+      background: var(--gold);
+    }
+
+    .why-card.gold-card .why-card-title {
+      color: #090909;
+    }
+
+    .why-card.gold-card .why-card-desc {
+      color: rgba(9, 9, 9, 0.65);
+    }
+
+    .why-card.gold-card .why-card-num {
+      color: rgba(9, 9, 9, 0.3);
+    }
+
+    .why-card-num {
+      font-family: var(--font-heading);
+      font-size: 48px;
+      font-weight: 300;
+      color: var(--bg4);
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .why-card-icon {
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--gold-border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .why-card-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--gold);
+    }
+
+    .why-card-title {
+      font-family: var(--font-heading);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .why-card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    /* ============================================================
+   FACILITIES PAGE
+   ============================================================ */
+    .facility-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .facility-row:nth-child(even) {
+      direction: rtl;
+    }
+
+    .facility-row:nth-child(even)>* {
+      direction: ltr;
+    }
+
+    .facility-img-wrap {
+      position: relative;
+      overflow: hidden;
+      min-height: 360px;
+    }
+
+    .facility-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(25%) brightness(0.75);
+      transition: filter 0.6s ease;
+      position: absolute;
+      inset: 0;
+    }
+
+    .facility-img-wrap:hover .facility-img {
+      filter: grayscale(0%) brightness(0.85);
+    }
+
+    .facility-content {
+      padding: 60px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--bg2);
+    }
+
+    .facility-badge {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-border);
+      padding: 4px 10px;
+      border-radius: 2px;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .facility-title {
+      font-family: var(--font-heading);
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .facility-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.85;
+    }
+
+    .facility-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .facility-stat-num {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .facility-stat-label {
+      font-size: 10px;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+
+    /* ============================================================
+   ENERGY STRIP
+   ============================================================ */
+    .energy-strip {
+      background: var(--bg3);
+      padding: 48px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .energy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--bg4);
+      margin-top: 36px;
+      border: 1px solid var(--bg4);
+    }
+
+    .energy-card {
+      background: var(--bg2);
+      padding: 32px 28px;
+      text-align: center;
+    }
+
+    .energy-icon {
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+
+    .energy-name {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .energy-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+   TEAM PAGE
+   ============================================================ */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--bg4);
+    }
+
+    .team-card {
+      background: var(--bg2);
+      overflow: hidden;
+      transition: background var(--transition);
+    }
+
+    .team-card:hover {
+      background: var(--bg3);
+    }
+
+    .team-img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      object-position: top;
+      filter: grayscale(30%) brightness(0.8);
+      transition: filter var(--transition);
+    }
+
+    .team-card:hover .team-img {
+      filter: grayscale(0%) brightness(0.9);
+    }
+
+    .team-info {
+      padding: 24px 22px 28px;
+    }
+
+    .team-name {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .team-role {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .team-contact {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .team-contact a {
+      color: var(--text-muted);
+      transition: color var(--transition);
+    }
+
+    .team-contact a:hover {
+      color: var(--gold);
+    }
+
+    /* ============================================================
+   EXHIBITIONS PAGE
+   ============================================================ */
+    .exhibitions-intro {
+      max-width: 700px;
+      padding: 60px 48px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .exhibitions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--bg4);
+    }
+
+    .exhibition-card {
+      background: var(--bg2);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .exhibition-img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      filter: grayscale(20%) brightness(0.75);
+      transition: filter 0.5s ease, transform 0.5s ease;
+    }
+
+    .exhibition-card:hover .exhibition-img {
+      filter: grayscale(0%) brightness(0.85);
+      transform: scale(1.04);
+    }
+
+    .exhibition-info {
+      padding: 24px 24px 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .exhibition-year {
+      font-family: var(--font-heading);
+      font-size: 36px;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .exhibition-name {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .exhibition-location {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    /* ============================================================
+   CERTIFICATIONS PAGE
+   ============================================================ */
+    .certs-intro {
+      padding: 60px 48px 40px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--bg4);
+    }
+
+    .cert-card {
+      background: var(--bg2);
+      padding: 0;
+      overflow: hidden;
+      position: relative;
+      transition: background var(--transition);
+    }
+
+    .cert-card:hover {
+      background: var(--bg3);
+    }
+
+    .cert-img-wrap {
+      height: 340px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .cert-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      padding: 24px;
+      filter: brightness(0.9);
+      transition: transform var(--transition);
+    }
+
+    .cert-card:hover .cert-img {
+      transform: scale(1.03);
+    }
+
+    .cert-footer {
+      padding: 20px 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cert-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .cert-label {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .cert-badges-row {
+      display: flex;
+      gap: 1px;
+      background: var(--bg4);
+      border-top: 1px solid var(--bg4);
+    }
+
+    .cert-badge-item {
+      flex: 1;
+      background: var(--bg3);
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .cert-badge-name {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .cert-badge-sub {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    /* ============================================================
+   MISSION PAGE
+   ============================================================ */
+    .mission-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 0 48px;
+    }
+
+    .mission-tab {
+      padding: 16px 28px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: all var(--transition);
+    }
+
+    .mission-tab:hover {
+      color: var(--text);
+    }
+
+    .mission-tab.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    .mission-content {
+      display: none;
+    }
+
+    .mission-content.active {
+      display: block;
+    }
+
+    .mission-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      min-height: 440px;
+    }
+
+    .mission-text-area {
+      padding: 64px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .mission-text {
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .mission-img-area {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mission-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(25%) brightness(0.7);
+      position: absolute;
+      inset: 0;
+    }
+
+    .values-list {
+      list-style: none;
+    }
+
+    .values-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .values-list li::before {
+      content: '✦';
+      color: var(--gold);
+      font-size: 10px;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+   CEO PAGE
+   ============================================================ */
+    .ceo-layout {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 0;
+      background: var(--bg2);
+    }
+
+    .ceo-img-col {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ceo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(25%) brightness(0.75);
+      position: absolute;
+      inset: 0;
+    }
+
+    .ceo-img-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 32px;
+      background: linear-gradient(to top, rgba(9, 9, 9, 0.9) 0%, transparent 100%);
+    }
+
+    .ceo-name {
+      font-family: var(--font-heading);
+      font-size: 24px;
+      color: var(--text);
+    }
+
+    .ceo-role {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+
+    .ceo-text-col {
+      padding: 72px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .ceo-quote {
+      font-family: var(--font-heading);
+      font-size: clamp(20px, 2.5vw, 28px);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.55;
+      position: relative;
+      padding-left: 28px;
+      border-left: 2px solid var(--gold);
+    }
+
+    /* ============================================================
+   QUALITY PAGE
+   ============================================================ */
+    .quality-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--bg4);
+      margin-top: 48px;
+    }
+
+    .quality-card {
+      background: var(--bg2);
+      padding: 44px 40px;
+      position: relative;
+      overflow: hidden;
+      transition: background var(--transition);
+    }
+
+    .quality-card:hover {
+      background: var(--bg3);
+    }
+
+    .quality-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--gold);
+      transition: height 0.4s ease;
+    }
+
+    .quality-card:hover::after {
+      height: 100%;
+    }
+
+    .quality-icon-num {
+      font-family: var(--serif);
+      font-size: 64px;
+      font-weight: 300;
+      color: rgba(201, 169, 110, 0.08);
+      line-height: 1;
+      position: absolute;
+      top: 20px;
+      right: 24px;
+    }
+
+    .quality-card-title {
+      font-family: var(--serif);
+      font-size: 22px;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .quality-card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .quality-intro-text {
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--text-muted);
+      max-width: 760px;
+    }
+
+    /* ============================================================
+   PRODUCTS PAGES
+   ============================================================ */
+    .product-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--bg4);
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(20%) brightness(0.75);
+      transition: filter 0.5s, transform 0.5s;
+    }
+
+    .gallery-item:hover .gallery-img {
+      filter: grayscale(0%) brightness(0.85);
+      transform: scale(1.05);
+    }
+
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(9, 9, 9, 0.7) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity var(--transition);
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+
+    .gallery-item:hover .gallery-item-overlay {
+      opacity: 1;
+    }
+
+    .gallery-item-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ============================================================
+   CONTACT PAGE
+   ============================================================ */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 0;
+    }
+
+    .contact-info-col {
+      background: var(--bg3);
+      padding: 64px 48px;
+      border-right: 1px solid var(--line);
+    }
+
+    .contact-form-col {
+      padding: 64px 56px;
+    }
+
+    .contact-detail-item {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-detail-item:first-child {
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-detail-label {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .contact-detail-value {
+      font-family: var(--serif);
+      font-size: 16px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .contact-detail-value a {
+      color: var(--text);
+      transition: color var(--transition);
+    }
+
+    .contact-detail-value a:hover {
+      color: var(--gold);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-label {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      background: var(--bg3);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 2px;
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 13px;
+      padding: 12px 16px;
+      transition: border-color var(--transition);
+      outline: none;
+      width: 100%;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--gold-border);
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--text-dim);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-select option {
+      background: var(--bg3);
+    }
+
+    .whatsapp-strip {
+      background: var(--bg3);
+      border: 1px solid rgba(37, 211, 102, 0.2);
+      border-radius: 4px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .whatsapp-icon {
+      font-size: 28px;
+    }
+
+    .whatsapp-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .whatsapp-text strong {
+      display: block;
+      color: #25d366;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .whatsapp-btn {
+      background: #25d366;
+      color: #090909;
+      padding: 10px 20px;
+      border-radius: 2px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      white-space: nowrap;
+      transition: background var(--transition);
+    }
+
+    .whatsapp-btn:hover {
+      background: #1ebe5d;
+    }
+
+    /* ============================================================
+   FOOTER
+   ============================================================ */
+    .footer {
+      background: #040404;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-main {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 0;
+      padding: 64px 48px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .footer-col {
+      padding-right: 40px;
+    }
+
+    .footer-logo-text {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .footer-logo-sub {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 20px;
+    }
+
+    .footer-about {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .footer-social {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-size: 12px;
+    }
+
+    .footer-social:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .footer-col-title {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .footer-link {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: color var(--transition);
+    }
+
+    .footer-link:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      padding: 20px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .footer-bottom-right {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-bottom-right span {
+      cursor: pointer;
+      transition: color var(--transition);
+    }
+
+    .footer-bottom-right span:hover {
+      color: var(--text-muted);
+    }
+
+    /* ============================================================
+   SCROLL TO TOP
+   ============================================================ */
+    .scroll-top {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 44px;
+      height: 44px;
+      background: var(--gold);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity var(--transition);
+      z-index: 999;
+      border: none;
+    }
+
+    .scroll-top.visible {
+      opacity: 1;
+    }
+
+    .scroll-top svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--inv-text);
+    }
+
+    /* ============================================================
+   RESPONSIVE QUICK-FIX
+   ============================================================ */
+    @media (max-width: 1024px) {
+      .topbar {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-right {
+        display: none;
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .team-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+
+      .ceo-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .ceo-img-col {
+        height: 380px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        padding: 60px 24px;
+      }
+
+      .navbar {
+        padding: 0 24px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-left {
+        padding: 52px 28px;
+      }
+
+      .about-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .facility-row,
+      .mission-layout {
+        grid-template-columns: 1fr;
+        direction: ltr !important;
+      }
+
+      .exhibitions-grid,
+      .cert-grid,
+      .product-gallery,
+      .quality-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .team-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cert-badges-row {
+        flex-wrap: wrap;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-contacts">
+      <div class="topbar-contact">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+        </svg>
+        +92 300 8639158 &nbsp;/&nbsp; +92 333 4246801
+      </div>
+      <div class="topbar-contact">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+        export@ellahifabrics.com &nbsp;/&nbsp; mubashir@ellahifabrics.com
+      </div>
+    </div>
+    <div class="topbar-address">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+      </svg>
+      Plot no. 3, A/III Mehdi Pur Road, Industrial Estate, Multan, Pakistan
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-logo" onclick="showPage('home')">
+      <img src="images/lite-logo.png" alt="Ellahi Fabrics Logo" class="nav-logo-img">
+    </div>
+    <div class="nav-links">
+      <div class="nav-link active-nav" id="nav-home" onclick="showPage('home')">Home</div>
+      <div class="nav-dropdown">
+        <div class="nav-link" id="nav-about">About ▾</div>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-item" onclick="showPage('about')">About Our Company</div>
+          <div class="nav-dropdown-item" onclick="showPage('ceo')">CEO Message</div>
+          <div class="nav-dropdown-item" onclick="showPage('mission')">Mission / Vision</div>
+          <div class="nav-dropdown-item" onclick="showPage('team')">Our Team</div>
+          <div class="nav-dropdown-item" onclick="showPage('exhibitions')">Exhibitions</div>
+          <div class="nav-dropdown-item" onclick="showPage('certifications')">Certifications</div>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <div class="nav-link" id="nav-products">Products ▾</div>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-item" onclick="showPage('hospitality')">Hospitality Textile</div>
+          <div class="nav-dropdown-item" onclick="showPage('healthcare')">Healthcare Textile</div>
+          <div class="nav-dropdown-item" onclick="showPage('home-textile')">Home Textile</div>
+          <div class="nav-dropdown-item" onclick="showPage('workwear')">Work Wear Fabric</div>
+        </div>
+      </div>
+      <div class="nav-link" id="nav-facilities" onclick="showPage('facilities')">Facilities</div>
+      <div class="nav-link" id="nav-quality" onclick="showPage('quality')">Quality</div>
+      <div class="nav-link" id="nav-contact" onclick="showPage('contact')">Contact</div>
+    </div>
+    <div class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode" style="margin-left: 20px; cursor: pointer; color: var(--text-muted); display: flex; align-items: center;">
+      <svg id="theme-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l.707-.707M6.343 6.343l.707-.707M12 7a5 5 0 100 10 5 5 0 000-10z" />
+      </svg>
+    </div>
+    <button class="nav-cta" onclick="showPage('contact')">Request Quote</button>
+  </nav>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span class="ticker-item">Hospitality Textile</span><span class="ticker-sep"> ✦ </span>
+      <span class="ticker-item">Healthcare Textile</span><span class="ticker-sep"> ✦ </span>
+      <span class="ticker-item">Home Textile</span><span class="ticker-sep"> ✦ </span>
+      <span class="ticker-item">Work Wear Fabric</span><span class="ticker-sep"> ✦ </span>
+      <span class="ticker-item">ISO Certified Quality</span><span class="ticker-sep"> ✦ </span>
+      <span class="ticker-item">On-Time Delivery</span><span class="ticker-sep"> ✦ </span>
+      <span class="ticker-item">35+ Years of Excellence</span><span class="ticker-sep"> ✦ </span>
+      <span class="ticker-item">Multan · Pakistan</span><span class="ticker-sep"> ✦ </span>
+      <span class="ticker-item">Hospitality Textile</span><span class="ticker-sep"> ✦ </span>
+      <span class="ticker-item">Healthcare Textile</span><span class="ticker-sep"> ✦ </span>
+      <span class="ticker-item">Home Textile</span><span class="ticker-sep"> ✦ </span>
+      <span class="ticker-item">Work Wear Fabric</span><span class="ticker-sep"> ✦ </span>
+      <span class="ticker-item">ISO Certified Quality</span><span class="ticker-sep"> ✦ </span>
+      <span class="ticker-item">On-Time Delivery</span><span class="ticker-sep"> ✦ </span>
+      <span class="ticker-item">35+ Years of Excellence</span><span class="ticker-sep"> ✦ </span>
+      <span class="ticker-item">Multan · Pakistan</span><span class="ticker-sep"> ✦ </span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     PAGE: HOME
+     ============================================================ -->
+  <div id="page-home" class="page active">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="hero-left-content">
+          <div class="hero-badge">
+            <div class="hero-badge-dot"></div>
+            ISO Certified · Family-Owned Since 1990
+          </div>
+          <h1 class="hero-title">
+            Manufacturer & Exporter of <em>Quality</em><br>
+            Textile Products
+          </h1>
+          <p class="hero-desc">
+            Ellahi Fabrics is an established manufacturer and exporter of textile fabrics &amp; made-ups, headquartered
+            in Multan, Pakistan. With fully integrated in-house sizing, weaving &amp; stitching — we deliver quality the
+            world trusts.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-gold" onclick="showPage('hospitality')">Explore Products</button>
+            <button class="btn btn-outline" onclick="showPage('contact')">Request a Quote →</button>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <div class="hero-metric-val">35+</div>
+              <div class="hero-metric-label">Years of excellence</div>
+            </div>
+            <div>
+              <div class="hero-metric-val">10M+</div>
+              <div class="hero-metric-label">Meters per year</div>
+            </div>
+            <div>
+              <div class="hero-metric-val">1M+</div>
+              <div class="hero-metric-label">Pieces per year</div>
+            </div>
+            <div>
+              <div class="hero-metric-val">100%</div>
+              <div class="hero-metric-label">In-house production</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card" onclick="showPage('hospitality')">
+          <img src="images/categories-main-home-1.jpg" alt="Hospitality Textiles"
+            loading="lazy">
+          <div class="hero-card-num">01</div>
+          <div class="hero-card-label">Hospitality</div>
+        </div>
+        <div class="hero-card" onclick="showPage('healthcare')">
+          <img src="images/categories-main-home-3.jpg" alt="Healthcare Textiles"
+            loading="lazy">
+          <div class="hero-card-num">02</div>
+          <div class="hero-card-label">Healthcare</div>
+        </div>
+        <div class="hero-card" onclick="showPage('home-textile')">
+          <img src="images/categories-main-home-2.jpg" alt="Home Textiles"
+            loading="lazy">
+          <div class="hero-card-num">03</div>
+          <div class="hero-card-label">Home Textile</div>
+        </div>
+        <div class="hero-card" onclick="showPage('workwear')">
+          <img src="images/categories-main-home-4.jpg" alt="Work Wear" loading="lazy">
+          <div class="hero-card-num">04</div>
+          <div class="hero-card-label">Work Wear</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section class="section" style="padding-bottom:0">
+      <div class="section-tag">Our product line</div>
+      <h2 class="section-title">Never compromise <em>on quality</em></h2>
+      <p class="section-subtitle">Four specialized categories — from luxury hotel linen to medical-grade textiles — all
+        produced in-house at our Multan facility.</p>
+    </section>
+    <div class="products-grid" style="margin-top:48px">
+      <div class="product-card" onclick="showPage('hospitality')">
+        <img class="product-card-img" src="images/categories-main-home-1.jpg"
+          alt="Hospitality Textile">
+        <div class="product-card-num">01 / 04</div>
+        <div class="product-card-title">Hospitality Textiles</div>
+        <div class="product-card-desc">Hotel bedding, table linen, bath collections & staff uniforms. Trusted by premium
+          hospitality brands worldwide.</div>
+        <div class="product-card-link">View Gallery <span>→</span></div>
+      </div>
+      <div class="product-card" onclick="showPage('healthcare')">
+        <img class="product-card-img" src="images/categories-main-home-3.jpg"
+          alt="Healthcare Textile">
+        <div class="product-card-num">02 / 04</div>
+        <div class="product-card-title">Healthcare Textiles</div>
+        <div class="product-card-desc">Medical-grade scrubs, patient gowns &amp; surgical drapes — hygienic, durable and
+          compliant with clinical standards.</div>
+        <div class="product-card-link">View Gallery <span>→</span></div>
+      </div>
+      <div class="product-card" onclick="showPage('home-textile')">
+        <img class="product-card-img" src="images/categories-main-home-2.jpg"
+          alt="Home Textile">
+        <div class="product-card-num">03 / 04</div>
+        <div class="product-card-title">Home Textiles</div>
+        <div class="product-card-desc">Premium bed sheets, quilts, cushion covers &amp; curtains for retail, wholesale
+          &amp; e-commerce markets globally.</div>
+        <div class="product-card-link">View Gallery <span>→</span></div>
+      </div>
+      <div class="product-card" onclick="showPage('workwear')">
+        <img class="product-card-img" src="images/categories-main-home-4.jpg"
+          alt="Work Wear Fabric">
+        <div class="product-card-num">04 / 04</div>
+        <div class="product-card-title">Work Wear Fabric</div>
+        <div class="product-card-desc">Industrial & corporate workwear fabrics. Flame-retardant, anti-static & custom
+          weave specifications available.</div>
+        <div class="product-card-link">View Gallery <span>→</span></div>
+      </div>
+    </div>
+
+    <!-- ABOUT STRIP -->
+    <div class="about-strip" style="margin-top:1px">
+      <div class="about-strip-left">
+        <div class="section-tag">About Ellahi Fabrics</div>
+        <h2 class="section-title">Weaving trust <em>since 1990</em></h2>
+        <p class="about-strip-text">Ellahi Fabrics is an established manufacturer and exporter of textile fabrics &amp;
+          made-ups since 1990 and is a family-owned business. Our home is in Multan, Pakistan.</p>
+        <p class="about-strip-text">We are a fully integrated manufacturer with in-house sizing, weaving &amp; stitching
+          — well known in the industry as quality suppliers from Pakistan. Our strength is honoring our commitments with
+          assured quality and timely shipments.</p>
+        <p class="about-strip-text">The strength and growth of the company has been due to hard work, commitment and
+          teamwork brought by a happy culture within management and employees.</p>
+        <div style="display:flex;gap:12px;margin-top:32px">
+          <button class="btn btn-gold" onclick="showPage('about')">Our Story</button>
+          <button class="btn btn-outline" onclick="showPage('facilities')">View Facilities</button>
+        </div>
+      </div>
+      <img class="about-strip-img" src="images/about-about2orange.png"
+        alt="About Ellahi Fabrics">
+    </div>
+
+    <!-- WHY US -->
+    <section class="section" style="padding-bottom:0">
+      <div class="section-tag">Why choose us</div>
+      <h2 class="section-title">The Ellahi <em>advantage</em></h2>
+    </section>
+    <div class="why-grid" style="margin-top:40px">
+      <div class="why-card">
+        <div class="why-card-icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6" />
+          </svg>
+        </div>
+        <div class="why-card-title">Fully integrated manufacturing</div>
+        <div class="why-card-desc">From yarn sizing to weaving and stitching — everything in-house. Zero dependency on
+          third parties means full quality control at every stage of production.</div>
+      </div>
+      <div class="why-card gold-card">
+        <div class="why-card-icon" style="border-color:rgba(9,9,9,0.2)">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" style="stroke:#090909">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div class="why-card-title">On-time delivery — always</div>
+        <div class="why-card-desc">Our reputation is built on timely shipments. We honor every commitment and have
+          maintained long-term international partnerships because of it.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-card-icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div class="why-card-title">Competitive pricing at scale</div>
+        <div class="why-card-desc">Direct manufacturer pricing — no middlemen. Transparent costing and flexible MOQ for
+          new and established buyers from any market.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-card-icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+          </svg>
+        </div>
+        <div class="why-card-title">35 years of repeat clients</div>
+        <div class="why-card-desc">Our growth has been through trust, not advertising. Most of our partners have been
+          with us for over a decade — a testament to our commitment to customer satisfaction.</div>
+      </div>
+    </div>
+
+    <!-- ENERGY / QUICK CTA -->
+    <section class="section" style="background:var(--bg2);margin-top:1px">
+      <div style="display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px">
+        <div>
+          <div class="section-tag">3 energy sources</div>
+          <h3 style="font-family:var(--serif);font-size:28px;font-weight:400;color:var(--text);margin-bottom:10px">
+            Zero production downtime — <em>guaranteed</em>
+          </h3>
+          <p style="font-size:13px;color:var(--text-muted)">Solar, Government electricity &amp; Diesel/Gas generator —
+            ensuring uninterrupted manufacturing and timely deliveries, no matter what.</p>
+        </div>
+        <button class="btn btn-gold" onclick="showPage('facilities')" style="white-space:nowrap">Explore Facilities
+          →</button>
+      </div>
+    </section>
+
+  </div><!-- /page-home -->
+
+  <!-- ============================================================
+     PAGE: ABOUT
+     ============================================================ -->
+  <div id="page-about" class="page">
+    <div class="page-hero">
+      <img class="page-hero-img" src="images/breadcrumbs-4.jpg" alt="About">
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <h1 class="page-hero-title">About Our Company</h1>
+        <div class="breadcrumb">Home <span>/</span> About</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0">
+      <div style="padding:72px 56px;background:var(--bg2)">
+        <div class="section-tag">Est. 1990</div>
+        <h2 class="section-title">Welcome to <em>Ellahi Fabrics</em></h2>
+        <div class="gold-line"></div>
+        <p style="font-size:15px;line-height:1.9;color:var(--text-muted);margin-bottom:22px">
+          Ellahi Fabrics is a leading name in textile manufacturing, exporting, development and quality assurance for
+          worldwide customers.
+        </p>
+        <p style="font-size:14px;line-height:1.9;color:var(--text-muted);margin-bottom:22px">
+          Established as a manufacturer and exporter of textile fabrics &amp; made-ups since 1990, we are a family-owned
+          business proudly based in Multan, Pakistan. We are a fully integrated manufacturer with in-house sizing,
+          weaving &amp; stitching — well known in the industry as quality suppliers from Pakistan.
+        </p>
+        <p style="font-size:14px;line-height:1.9;color:var(--text-muted);margin-bottom:36px">
+          Our strength is honoring our commitments with assured quality and timely shipments. We take pride in securing
+          repeat business through valued customer satisfaction and have a healthy relationship with long-standing
+          partners. The strength and growth of the company has been due to hard work, commitment and teamwork.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn btn-gold" onclick="showPage('facilities')">View Facilities</button>
+          <button class="btn btn-outline" onclick="showPage('certifications')">Our Certifications</button>
+        </div>
+      </div>
+      <div style="position:relative;overflow:hidden;min-height:480px">
+        <img src="images/about-about2orange.png" alt="About"
+          style="width:100%;height:100%;object-fit:cover;filter:grayscale(20%) brightness(0.8);position:absolute;inset:0">
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bg4);margin-top:1px">
+      <div style="background:var(--bg2);padding:36px 28px;text-align:center">
+        <div style="font-family:var(--serif);font-size:44px;color:var(--gold);line-height:1">35+</div>
+        <div style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-dim);margin-top:6px">
+          Years of experience</div>
+      </div>
+      <div style="background:var(--gold);padding:36px 28px;text-align:center">
+        <div style="font-family:var(--serif);font-size:44px;color:#090909;line-height:1">171</div>
+        <div
+          style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(9,9,9,0.55);margin-top:6px">
+          Sulzer Looms</div>
+      </div>
+      <div style="background:var(--bg2);padding:36px 28px;text-align:center">
+        <div style="font-family:var(--serif);font-size:44px;color:var(--gold);line-height:1">10M+</div>
+        <div style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-dim);margin-top:6px">
+          Meters per year</div>
+      </div>
+      <div style="background:var(--bg2);padding:36px 28px;text-align:center">
+        <div style="font-family:var(--serif);font-size:44px;color:var(--gold);line-height:1">1M+</div>
+        <div style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-dim);margin-top:6px">
+          Pieces of bedware</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     PAGE: CEO MESSAGE
+     ============================================================ -->
+  <div id="page-ceo" class="page">
+    <div class="page-hero">
+      <img class="page-hero-img" src="images/breadcrumbs-04.jpg" alt="CEO">
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <h1 class="page-hero-title">CEO Message</h1>
+        <div class="breadcrumb">Home <span>/</span> About <span>/</span> CEO Message</div>
+      </div>
+    </div>
+    <div class="ceo-layout">
+      <div class="ceo-img-col" style="min-height:520px">
+        <img class="ceo-img" src="images/about-about2orange1.png" alt="CEO">
+        <div class="ceo-img-overlay">
+          <div class="ceo-name">Sheikh Mubashir Ahmad</div>
+          <div class="ceo-role">Managing Partner & CEO</div>
+        </div>
+      </div>
+      <div class="ceo-text-col">
+        <div class="section-tag">A word from our leadership</div>
+        <h2 class="section-title" style="margin-bottom:36px">CEO <em>Message</em></h2>
+        <div class="ceo-quote">
+          "With all praises to Almighty Allah, I welcome and thank you for visiting the Ellahi Fabrics website. The
+          Ellahi Fabrics business model is our platform for success. I have always believed that when it comes to
+          defining and communicating a corporation's vision and goals, conciseness is a virtue."
+        </div>
+        <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-top:32px">
+          Our commitment is to be a globally recognized name in textile manufacturing — built on the pillars of
+          integrity, quality and lasting partnerships. Every thread we weave carries the promise of excellence that our
+          customers have come to expect over more than three decades.
+        </p>
+        <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-top:16px">
+          We invite you to explore our products and facilities, and we look forward to building a long and mutually
+          rewarding relationship with you.
+        </p>
+        <div style="margin-top:36px;padding-top:28px;border-top:1px solid var(--line)">
+          <div style="font-family:var(--serif);font-size:18px;color:var(--text)">Sheikh Mubashir Ahmad</div>
+          <div style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-top:4px">
+            Managing Partner, Ellahi Fabrics</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px">mubashir@ellahifabrics.com · +92 300
+            8639158</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     PAGE: MISSION / VISION
+     ============================================================ -->
+  <div id="page-mission" class="page">
+    <div class="page-hero">
+      <img class="page-hero-img" src="images/breadcrumbs-2.jpg" alt="Mission">
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <h1 class="page-hero-title">Mission / Vision</h1>
+        <div class="breadcrumb">Home <span>/</span> About <span>/</span> Mission &amp; Vision</div>
+      </div>
+    </div>
+
+    <div class="mission-tabs">
+      <div class="mission-tab active" onclick="showMissionTab('mission')">Mission</div>
+      <div class="mission-tab" onclick="showMissionTab('vision')">Vision</div>
+      <div class="mission-tab" onclick="showMissionTab('values')">Values</div>
+    </div>
+
+    <div id="mc-mission" class="mission-content active">
+      <div class="mission-layout">
+        <div class="mission-text-area">
+          <div class="section-tag">Our mission</div>
+          <h2 class="section-title"><em>Purpose</em> that drives us</h2>
+          <p class="mission-text">Our mission is to add value to the products by using the best available technology at
+            every step — from raw material to weaving, dyeing, finishing, stitching &amp; packaging.</p>
+          <p class="mission-text">The company seeks a high standard of performance and aims to maintain a long-term
+            leadership position in the textile market. Our mission is to comfort our customers &amp; understand their
+            needs regarding all aspects of technical development and shipment smoothness.</p>
+          <button class="btn btn-outline" onclick="showPage('contact')" style="margin-top:8px">Work With Us →</button>
+        </div>
+        <div class="mission-img-area" style="min-height:400px;position:relative">
+          <img class="mission-img" src="images/about-tab1.jpg" alt="Mission">
+        </div>
+      </div>
+    </div>
+
+    <div id="mc-vision" class="mission-content">
+      <div class="mission-layout">
+        <div class="mission-text-area">
+          <div class="section-tag">Our vision</div>
+          <h2 class="section-title">A globally <em>respected</em> name</h2>
+          <p class="mission-text">Our vision is to be the well-reputed, globally known company on the basis of honest
+            business ethics with outstanding quality standards. Our strategy is to sustain growth for years ahead with
+            continuous improvement.</p>
+          <p class="mission-text">We at Ellahi Fabrics, motivated as a team, are committed to provide the best quality
+            products by putting every single effort with consistency for high value. Customer satisfaction is the gauge
+            of our success.</p>
+        </div>
+        <div class="mission-img-area" style="min-height:400px;position:relative">
+          <img class="mission-img" src="images/about-tab2.jpg" alt="Vision">
+        </div>
+      </div>
+    </div>
+
+    <div id="mc-values" class="mission-content">
+      <div class="mission-layout">
+        <div class="mission-text-area">
+          <div class="section-tag">Our values</div>
+          <h2 class="section-title">What we <em>stand for</em></h2>
+          <p class="mission-text">To achieve success, we believe in listening to our customers and considering their
+            needs. Everything we do encompasses the fact that our customers remain satisfied in all aspects.</p>
+          <ul class="values-list" style="margin-top:20px">
+            <li>Responsiveness with Excellence</li>
+            <li>Integrity and Honesty</li>
+            <li>Exceeding Expectations with Team Work</li>
+            <li>Professionalism and Respect</li>
+            <li>Quality &amp; Result Oriented</li>
+            <li>Communication &amp; Entrepreneurship</li>
+          </ul>
+        </div>
+        <div class="mission-img-area" style="min-height:400px;position:relative">
+          <img class="mission-img" src="images/about-tab3.jpg" alt="Values">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     PAGE: TEAM
+     ============================================================ -->
+  <div id="page-team" class="page">
+    <div class="page-hero">
+      <img class="page-hero-img" src="images/breadcrumbs-05.jpg" alt="Team">
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <h1 class="page-hero-title">Our Team</h1>
+        <div class="breadcrumb">Home <span>/</span> About <span>/</span> Our Team</div>
+      </div>
+    </div>
+    <section class="section" style="padding-bottom:0">
+      <div class="section-tag">Meet the people</div>
+      <h2 class="section-title">Leadership that <em>delivers</em></h2>
+      <p class="section-subtitle">A family-owned business built on decades of experience, trust and an unwavering
+        commitment to quality textile manufacturing.</p>
+    </section>
+    <div class="team-grid" style="margin-top:48px">
+      <div class="team-card">
+        <img class="team-img" src="images/courses-home6-style1-1.png"
+          alt="Sheikh Sohail Ahmad">
+        <div class="team-info">
+          <div class="team-name">Sheikh Sohail Ahmad</div>
+          <div class="team-role">Director Operations</div>
+          <div class="team-contact">
+            <a href="mailto:office@ellahifabrics.com">office@ellahifabrics.com</a><br>
+            <a href="tel:+923008733405">+92 300 8733405</a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card">
+        <img class="team-img" src="images/courses-home6-style1-2.png"
+          alt="Sheikh Mubashir Ahmad">
+        <div class="team-info">
+          <div class="team-name">Sheikh Mubashir Ahmad</div>
+          <div class="team-role">Managing Partner</div>
+          <div class="team-contact">
+            <a href="mailto:mubashir@ellahifabrics.com">mubashir@ellahifabrics.com</a><br>
+            <a href="tel:+923008639158">+92 300 8639158</a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card">
+        <img class="team-img" src="images/courses-home6-style1-3.png"
+          alt="Sheikh Mudassar Ahmad">
+        <div class="team-info">
+          <div class="team-name">Sheikh Mudassar Ahmad</div>
+          <div class="team-role">Head Admin Operation</div>
+          <div class="team-contact">
+            <a href="mailto:info@ellahifabrics.com">info@ellahifabrics.com</a><br>
+            <a href="tel:+923008733404">+92 300 8733404</a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card">
+        <img class="team-img" src="images/courses-home6-style1-4.png"
+          alt="Muhammad Afzal">
+        <div class="team-info">
+          <div class="team-name">Muhammad Afzal</div>
+          <div class="team-role">GM Exports</div>
+          <div class="team-contact">
+            <a href="mailto:export@ellahifabrics.com">export@ellahifabrics.com</a><br>
+            <a href="tel:+923334246801">+92 333 4246801</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section class="section" style="background:var(--bg2);margin-top:1px">
+      <div style="text-align:center;max-width:560px;margin:0 auto">
+        <div class="section-tag" style="justify-content:center">Join our team</div>
+        <h2 class="section-title">Build your <em>career</em> with us</h2>
+        <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:28px">We believe our people are
+          our biggest asset. If you share our values of quality and dedication, we'd love to hear from you.</p>
+        <button class="btn btn-gold" onclick="showPage('contact')">Get in Touch →</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================================================
+     PAGE: EXHIBITIONS
+     ============================================================ -->
+  <div id="page-exhibitions" class="page">
+    <div class="page-hero">
+      <img class="page-hero-img" src="images/breadcrumbs-06.jpg" alt="Exhibitions">
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <h1 class="page-hero-title">Exhibitions</h1>
+        <div class="breadcrumb">Home <span>/</span> About <span>/</span> Exhibitions</div>
+      </div>
+    </div>
+    <div class="exhibitions-intro">
+      <div class="section-tag">Global presence</div>
+      <h2 class="section-title">Meeting the world <em>face-to-face</em></h2>
+      <p style="font-size:14px;color:var(--text-muted);line-height:1.85">Ellahi Fabrics has participated in the world's
+        leading textile trade exhibitions — most notably the renowned <strong
+          style="color:var(--text)">Heimtextil</strong> in Frankfurt, Germany — the world's largest trade fair for home
+        and contract textiles. Our participation reflects our commitment to building global partnerships and showcasing
+        Pakistani craftsmanship at the highest level.</p>
+    </div>
+    <div class="exhibitions-grid" style="border-top:1px solid var(--bg4)">
+      <div class="exhibition-card">
+        <div style="overflow:hidden;height:300px">
+          <img class="exhibition-img" src="images/event-1.jpg" alt="Heimtextil 2017">
+        </div>
+        <div class="exhibition-info">
+          <div class="exhibition-year">2017</div>
+          <div class="exhibition-name">Heimtextil</div>
+          <div class="exhibition-location">Frankfurt, Germany</div>
+        </div>
+      </div>
+      <div class="exhibition-card">
+        <div style="overflow:hidden;height:300px">
+          <img class="exhibition-img" src="images/event-02.jpeg" alt="Heimtextil 2018">
+        </div>
+        <div class="exhibition-info">
+          <div class="exhibition-year">2018</div>
+          <div class="exhibition-name">Heimtextil</div>
+          <div class="exhibition-location">Frankfurt, Germany</div>
+        </div>
+      </div>
+      <div class="exhibition-card">
+        <div style="overflow:hidden;height:300px">
+          <img class="exhibition-img" src="images/event-3.jpg" alt="Heimtextil 2019">
+        </div>
+        <div class="exhibition-info">
+          <div class="exhibition-year">2019</div>
+          <div class="exhibition-name">Heimtextil</div>
+          <div class="exhibition-location">Frankfurt, Germany</div>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--bg3);padding:48px;text-align:center;border-top:1px solid var(--line)">
+      <p style="font-size:14px;color:var(--text-muted);margin-bottom:20px">Interested in meeting us at an upcoming
+        exhibition or trade fair?</p>
+      <button class="btn btn-gold" onclick="showPage('contact')">Contact Our Export Team →</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     PAGE: CERTIFICATIONS
+     ============================================================ -->
+  <div id="page-certifications" class="page">
+    <div class="page-hero">
+      <img class="page-hero-img" src="images/breadcrumbs-07.jpg" alt="Certifications">
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <h1 class="page-hero-title">Certifications</h1>
+        <div class="breadcrumb">Home <span>/</span> About <span>/</span> Certifications</div>
+      </div>
+    </div>
+    <div class="certs-intro">
+      <div class="section-tag">Internationally certified</div>
+      <h2 class="section-title">Quality you can <em>verify</em></h2>
+      <p style="font-size:14px;color:var(--text-muted);line-height:1.85;max-width:680px">Our certifications are not just
+        plaques on a wall — they represent our ongoing commitment to quality management, ethical business practices,
+        environmental responsibility and product safety. International buyers can rely on our documentation for
+        compliance in any market.</p>
+    </div>
+    <div class="cert-grid" style="border-top:1px solid var(--bg4)">
+      <div class="cert-card">
+        <div class="cert-img-wrap">
+          <img class="cert-img" src="images/event-101.jpg" alt="Certificate 1">
+        </div>
+        <div class="cert-footer">
+          <div class="cert-dot"></div>
+          <div class="cert-label">Certificate of Compliance</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-img-wrap">
+          <img class="cert-img" src="images/event-102.jpg" alt="Certificate 2">
+        </div>
+        <div class="cert-footer">
+          <div class="cert-dot"></div>
+          <div class="cert-label">Quality Management</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-img-wrap">
+          <img class="cert-img" src="images/event-103.jpg" alt="Certificate 3">
+        </div>
+        <div class="cert-footer">
+          <div class="cert-dot"></div>
+          <div class="cert-label">Industry Standard</div>
+        </div>
+      </div>
+    </div>
+    <div class="cert-badges-row" style="margin-top:1px">
+      <div class="cert-badge-item">
+        <div class="cert-badge-name">OEKO-TEX</div>
+        <div class="cert-badge-sub">Standard 100 Certified</div>
+      </div>
+      <div class="cert-badge-item">
+        <div class="cert-badge-name">BSCI</div>
+        <div class="cert-badge-sub">amfori Social Compliance</div>
+      </div>
+      <div class="cert-badge-item">
+        <div class="cert-badge-name">ISO 9001</div>
+        <div class="cert-badge-sub">Quality Management</div>
+      </div>
+      <div class="cert-badge-item">
+        <div class="cert-badge-name">GOTS</div>
+        <div class="cert-badge-sub">Organic Textile Safety</div>
+      </div>
+      <div class="cert-badge-item">
+        <div class="cert-badge-name">SMETA</div>
+        <div class="cert-badge-sub">Ethical Trade Audit</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     PAGE: FACILITIES
+     ============================================================ -->
+  <div id="page-facilities" class="page">
+    <div class="page-hero">
+      <img class="page-hero-img" src="images/breadcrumbs-08.jpg" alt="Facilities">
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <h1 class="page-hero-title">Facilities</h1>
+        <div class="breadcrumb">Home <span>/</span> Facilities</div>
+      </div>
+    </div>
+
+    <div class="energy-strip">
+      <div class="section-tag">Energy independence</div>
+      <h2 class="section-title" style="margin-bottom:10px">Zero downtime — <em>three energy sources</em></h2>
+      <p style="font-size:14px;color:var(--text-muted);line-height:1.8;max-width:700px">We have 3 energy sources to run
+        our factory — Solar in daylight, Government-supplied electricity, and Diesel/Gas Generator. This enables us to
+        produce fabrics &amp; made-ups without any energy interruptions, ensuring our in-time deliveries to global
+        clients.</p>
+      <div class="energy-grid">
+        <div class="energy-card">
+          <div class="energy-icon">☀️</div>
+          <div class="energy-name">Solar Power</div>
+          <div class="energy-desc">Primary daytime energy source — clean, efficient and sustainable power for all
+            manufacturing operations.</div>
+        </div>
+        <div class="energy-card">
+          <div class="energy-icon">⚡</div>
+          <div class="energy-name">Grid Electricity</div>
+          <div class="energy-desc">Government-supplied electricity as our secondary source, ensuring consistent and
+            reliable power supply.</div>
+        </div>
+        <div class="energy-card">
+          <div class="energy-icon">🔋</div>
+          <div class="energy-name">Diesel / Gas Generator</div>
+          <div class="energy-desc">Backup generator ensures absolutely zero production downtime — deliveries are never
+            compromised.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="facility-row">
+      <div class="facility-img-wrap">
+        <img class="facility-img" src="images/event-001.jpg" alt="Sizing & Weaving">
+      </div>
+      <div class="facility-content">
+        <div class="facility-badge">In-House Facility</div>
+        <h3 class="facility-title">Sizing &amp; Weaving</h3>
+        <p class="facility-desc">Our in-house sizing and weaving unit comprises state-of-the-art Swiss machines to
+          produce the finest quality fabrics. We are capable of weaving different widths of fabric in diverse varieties
+          like Percale, Drills, Twill, Sateens, Dobbies and more.</p>
+        <p class="facility-desc" style="margin-top:14px">We have commercial arrangements with AIRJET Weaving facilities
+          to fulfil customer needs in sateen, stripe sateen and heavy qualities that cannot be managed on Sulzer Looms.
+        </p>
+        <div class="facility-stats">
+          <div>
+            <div class="facility-stat-num">171</div>
+            <div class="facility-stat-label">Sulzer Looms</div>
+          </div>
+          <div>
+            <div class="facility-stat-num">178</div>
+            <div class="facility-stat-label">Auto Looms</div>
+          </div>
+          <div>
+            <div class="facility-stat-num">10M+</div>
+            <div class="facility-stat-label">Meters / Year</div>
+          </div>
+          <div>
+            <div class="facility-stat-num">5</div>
+            <div class="facility-stat-label">Widths Available</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="facility-row">
+      <div class="facility-img-wrap">
+        <img class="facility-img" src="images/event-002.jpg" alt="Processing">
+      </div>
+      <div class="facility-content">
+        <div class="facility-badge">In-House Facility</div>
+        <h3 class="facility-title">Dyeing &amp; Processing</h3>
+        <p class="facility-desc">The company carries out quality dyeing in Direct, Pigment, VAT and Reactive colours
+          with different finishing options. The company has engaged integrated plants having the most modern dyeing and
+          printing machines.</p>
+        <p class="facility-desc" style="margin-top:14px">We have in-house folding machines, rolling machines, bale
+          packing &amp; pallet packing facilities to manage all customer requirements with precision and care.</p>
+        <div class="facility-stats">
+          <div>
+            <div class="facility-stat-num">4+</div>
+            <div class="facility-stat-label">Dye Types</div>
+          </div>
+          <div>
+            <div class="facility-stat-num">100%</div>
+            <div class="facility-stat-label">In-House Processing</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="facility-row" style="border-bottom:none">
+      <div class="facility-img-wrap">
+        <img class="facility-img" src="images/event-003.jpg" alt="Stitching">
+      </div>
+      <div class="facility-content">
+        <div class="facility-badge">In-House Facility</div>
+        <h3 class="facility-title">Stitching</h3>
+        <p class="facility-desc">The company has a well-equipped stitching unit to produce a wide range of Home Textile,
+          Hospitality &amp; Healthcare Textiles including bedlinens and garments. We can manage bulk orders and
+          customized production lines.</p>
+        <div class="facility-stats">
+          <div>
+            <div class="facility-stat-num">1M+</div>
+            <div class="facility-stat-label">Bedware Pieces/Yr</div>
+          </div>
+          <div>
+            <div class="facility-stat-num">500K+</div>
+            <div class="facility-stat-label">Apparel Pieces/Yr</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     PAGE: QUALITY
+     ============================================================ -->
+  <div id="page-quality" class="page">
+    <div class="page-hero">
+      <img class="page-hero-img" src="images/breadcrumbs-9.jpg" alt="Quality">
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <h1 class="page-hero-title">Quality Assurance</h1>
+        <div class="breadcrumb">Home <span>/</span> Quality</div>
+      </div>
+    </div>
+    <section class="section">
+      <div class="section-tag">Our commitment</div>
+      <h2 class="section-title">Quality comes <em>first. Always.</em></h2>
+      <p class="quality-intro-text">We emphasize customer satisfaction through professional services by providing
+        quality goods, competitive prices, timely delivery, conforming with industry standards and the legal
+        requirements of the buyer's region. We aim to achieve these goals through active participation and training of
+        all staff, and by continual improvement of our Quality Management System.</p>
+      <p class="quality-intro-text" style="margin-top:16px">All facilities are operated utilizing closely monitored
+        quality control checkpoints at each stage of product processing, packaging and shipping. Our operations are up
+        to date with all safety, health and environmental standards and certifications.</p>
+      <div class="quality-grid">
+        <div class="quality-card">
+          <div class="quality-icon-num">01</div>
+          <div class="quality-card-title">Exceptional Quality</div>
+          <div class="quality-card-desc">Quality that delights our customers is essential for customer growth and
+            retention. We implement rigorous checks at every production stage — from raw fibre to finished product.
+          </div>
+        </div>
+        <div class="quality-card" style="background:var(--gold-dim);border:1px solid var(--gold-border)">
+          <div class="quality-icon-num" style="color:rgba(201,169,110,0.2)">02</div>
+          <div class="quality-card-title">Customer Service</div>
+          <div class="quality-card-desc">At Ellahi Fabrics, service is not simply a concept — it's how we develop and
+            maintain customer loyalty. Every interaction is an opportunity to strengthen our partnerships.</div>
+        </div>
+        <div class="quality-card">
+          <div class="quality-icon-num">03</div>
+          <div class="quality-card-title">Innovation</div>
+          <div class="quality-card-desc">Innovation is the driving force behind our long-term growth. We continuously
+            invest in new machinery, techniques and training to stay at the forefront of textile manufacturing.</div>
+        </div>
+        <div class="quality-card">
+          <div class="quality-icon-num">04</div>
+          <div class="quality-card-title">Performance</div>
+          <div class="quality-card-desc">Our commitment is to prepare as individuals and as a corporation to do our very
+            best. Performance is measured in output, delivery accuracy and client satisfaction rates.</div>
+        </div>
+      </div>
+    </section>
+    <div
+      style="background:var(--bg2);padding:48px;display:flex;align-items:center;justify-content:space-between;gap:40px;border-top:1px solid var(--line);flex-wrap:wrap">
+      <div>
+        <h3 style="font-family:var(--serif);font-size:24px;color:var(--text);margin-bottom:8px">See our certifications
+        </h3>
+        <p style="font-size:13px;color:var(--text-muted)">Verified by internationally recognized bodies — quality you
+          can audit.</p>
+      </div>
+      <button class="btn btn-gold" onclick="showPage('certifications')">View Certifications →</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     PAGE: HOSPITALITY TEXTILE
+     ============================================================ -->
+  <div id="page-hospitality" class="page">
+    <div class="page-hero">
+      <img class="page-hero-img" src="images/categories-main-home-1.jpg"
+        alt="Hospitality">
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <h1 class="page-hero-title">Hospitality Textile</h1>
+        <div class="breadcrumb">Home <span>/</span> Products <span>/</span> Hospitality</div>
+      </div>
+    </div>
+    <section class="section">
+      <div class="section-tag">Product category 01</div>
+      <h2 class="section-title">Hospitality <em>Textiles</em></h2>
+      <p class="section-subtitle">Premium quality linen, bedding and textile solutions designed for the global
+        hospitality industry — hotels, resorts, restaurants and cruise lines.</p>
+    </section>
+    <div class="product-gallery" style="border-top:1px solid var(--bg4)">
+      <div class="gallery-item">
+        <img class="gallery-img" src="images/categories-main-home-1.jpg"
+          alt="Hospitality 1">
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-label">Hotel Bedding</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="images/gallery-unsplash-1.jpg" alt="Hospitality 2">
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-label">Luxury Table Linen</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="images/event-001.jpg" alt="Hospitality 3">
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-label">In Production</div>
+        </div>
+      </div>
+    </div>
+    <section class="section" style="background:var(--bg2);margin-top:1px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px">
+        <div>
+          <h3 style="font-family:var(--serif);font-size:26px;color:var(--text);margin-bottom:16px">What we offer</h3>
+          <ul style="list-style:none;color:var(--text-muted);font-size:14px;line-height:2">
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Hotel bed
+              sheets, pillow cases &amp; duvet covers</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Table linen
+              — tablecloths, napkins, runners</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Bath towels,
+              hand towels &amp; bath mats</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Staff
+              uniforms &amp; workwear for hotel staff</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Custom
+              sizes, weaves &amp; thread counts</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="font-family:var(--serif);font-size:26px;color:var(--text);margin-bottom:16px">Available weaves</h3>
+          <ul style="list-style:none;color:var(--text-muted);font-size:14px;line-height:2">
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Percale</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Sateen</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Twill</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Dobby</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Jacquard
+            </li>
+          </ul>
+        </div>
+      </div>
+      <button class="btn btn-gold" onclick="showPage('contact')" style="margin-top:36px">Request a Sample →</button>
+    </section>
+  </div>
+
+  <!-- ============================================================
+     PAGE: HEALTHCARE TEXTILE
+     ============================================================ -->
+  <div id="page-healthcare" class="page">
+    <div class="page-hero">
+      <img class="page-hero-img" src="images/categories-main-home-3.jpg"
+        alt="Healthcare">
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <h1 class="page-hero-title">Healthcare Textile</h1>
+        <div class="breadcrumb">Home <span>/</span> Products <span>/</span> Healthcare</div>
+      </div>
+    </div>
+    <section class="section">
+      <div class="section-tag">Product category 02</div>
+      <h2 class="section-title">Healthcare <em>Textiles</em></h2>
+      <p class="section-subtitle">Medical-grade textile solutions for hospitals, clinics, care homes and medical
+        facilities around the world — hygienic, durable and clinically compliant.</p>
+    </section>
+    <div class="product-gallery" style="border-top:1px solid var(--bg4)">
+      <div class="gallery-item">
+        <img class="gallery-img" src="images/categories-main-home-3.jpg"
+          alt="Healthcare 1">
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-label">Medical Scrubs</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="images/gallery-unsplash-4.jpg" alt="Healthcare 2">
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-label">Hospital Bedding</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="images/event-002.jpg" alt="Healthcare 3">
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-label">In Production</div>
+        </div>
+      </div>
+    </div>
+    <section class="section" style="background:var(--bg2);margin-top:1px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px">
+        <div>
+          <h3 style="font-family:var(--serif);font-size:26px;color:var(--text);margin-bottom:16px">What we offer</h3>
+          <ul style="list-style:none;color:var(--text-muted);font-size:14px;line-height:2">
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Medical
+              scrubs &amp; nursing uniforms</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Patient
+              gowns &amp; hospital bedwear</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Surgical
+              drapes &amp; theatre linens</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span>
+              Anti-microbial fabric options</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> OEM custom
+              production for healthcare brands</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="font-family:var(--serif);font-size:26px;color:var(--text);margin-bottom:16px">Key properties</h3>
+          <ul style="list-style:none;color:var(--text-muted);font-size:14px;line-height:2">
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> High wash
+              durability</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Hygienic
+              &amp; easy-care fabrics</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Colour-fast
+              &amp; shrink-resistant</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Lightweight
+              &amp; breathable</li>
+          </ul>
+        </div>
+      </div>
+      <button class="btn btn-gold" onclick="showPage('contact')" style="margin-top:36px">Request a Sample →</button>
+    </section>
+  </div>
+
+  <!-- ============================================================
+     PAGE: HOME TEXTILE
+     ============================================================ -->
+  <div id="page-home-textile" class="page">
+    <div class="page-hero">
+      <img class="page-hero-img" src="images/categories-main-home-2.jpg"
+        alt="Home Textile">
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <h1 class="page-hero-title">Home Textile</h1>
+        <div class="breadcrumb">Home <span>/</span> Products <span>/</span> Home Textile</div>
+      </div>
+    </div>
+    <section class="section">
+      <div class="section-tag">Product category 03</div>
+      <h2 class="section-title">Home <em>Textiles</em></h2>
+      <p class="section-subtitle">Premium home textile collections for retail, wholesale and e-commerce markets. From
+        bedding ensembles to decorative soft furnishings.</p>
+    </section>
+    <div class="product-gallery" style="border-top:1px solid var(--bg4)">
+      <div class="gallery-item">
+        <img class="gallery-img" src="images/categories-main-home-2.jpg" alt="Home 1">
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-label">Bed Sheets</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="images/gallery-unsplash-3.jpg" alt="Home 2">
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-label">Premium Bedding</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="images/gallery-unsplash-2.jpg" alt="Home 3">
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-label">Decorative Pillows</div>
+        </div>
+      </div>
+    </div>
+    <section class="section" style="background:var(--bg2);margin-top:1px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px">
+        <div>
+          <h3 style="font-family:var(--serif);font-size:26px;color:var(--text);margin-bottom:16px">What we offer</h3>
+          <ul style="list-style:none;color:var(--text-muted);font-size:14px;line-height:2">
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Premium bed
+              sheets &amp; fitted sheets</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Quilts,
+              duvets &amp; comforters</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Cushion
+              covers &amp; pillow cases</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Curtains
+              &amp; window treatments</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Complete
+              bedroom &amp; living room sets</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="font-family:var(--serif);font-size:26px;color:var(--text);margin-bottom:16px">Markets served</h3>
+          <ul style="list-style:none;color:var(--text-muted);font-size:14px;line-height:2">
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Europe &amp;
+              United Kingdom</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> United
+              States &amp; Canada</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Middle East
+              &amp; Gulf</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> South-East
+              Asia &amp; Australia</li>
+          </ul>
+        </div>
+      </div>
+      <button class="btn btn-gold" onclick="showPage('contact')" style="margin-top:36px">Request a Sample →</button>
+    </section>
+  </div>
+
+  <!-- ============================================================
+     PAGE: WORK WEAR
+     ============================================================ -->
+  <div id="page-workwear" class="page">
+    <div class="page-hero">
+      <img class="page-hero-img" src="images/categories-main-home-4.jpg"
+        alt="Work Wear">
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <h1 class="page-hero-title">Work Wear Fabric</h1>
+        <div class="breadcrumb">Home <span>/</span> Products <span>/</span> Work Wear</div>
+      </div>
+    </div>
+    <section class="section">
+      <div class="section-tag">Product category 04</div>
+      <h2 class="section-title">Work Wear <em>Fabrics</em></h2>
+      <p class="section-subtitle">Industrial &amp; corporate workwear fabrics engineered for durability, safety and
+        comfort — flame-retardant, anti-static and custom woven to specification.</p>
+    </section>
+    <div class="product-gallery" style="border-top:1px solid var(--bg4)">
+      <div class="gallery-item">
+        <img class="gallery-img" src="images/categories-main-home-4.jpg"
+          alt="Workwear 1">
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-label">Industrial Fabric</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="images/event-003.jpg" alt="Workwear 2">
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-label">Stitching Unit</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="images/breadcrumbs-08.jpg" alt="Workwear 3">
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-label">Manufacturing</div>
+        </div>
+      </div>
+    </div>
+    <section class="section" style="background:var(--bg2);margin-top:1px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px">
+        <div>
+          <h3 style="font-family:var(--serif);font-size:26px;color:var(--text);margin-bottom:16px">What we offer</h3>
+          <ul style="list-style:none;color:var(--text-muted);font-size:14px;line-height:2">
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span>
+              Flame-retardant (FR) fabrics</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Anti-static
+              &amp; ESD fabrics</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Corporate
+              uniform fabrics</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Heavy-duty
+              drill &amp; twill fabrics</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Custom weave
+              &amp; colour matching</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="font-family:var(--serif);font-size:26px;color:var(--text);margin-bottom:16px">Industries served
+          </h3>
+          <ul style="list-style:none;color:var(--text-muted);font-size:14px;line-height:2">
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Oil &amp;
+              Gas</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Construction
+              &amp; Engineering</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Security
+              &amp; Defence</li>
+            <li style="display:flex;gap:10px;align-items:baseline"><span style="color:var(--gold)">✦</span> Corporate
+              &amp; Hospitality Uniforms</li>
+          </ul>
+        </div>
+      </div>
+      <button class="btn btn-gold" onclick="showPage('contact')" style="margin-top:36px">Request a Sample →</button>
+    </section>
+  </div>
+
+  <!-- ============================================================
+     PAGE: CONTACT
+     ============================================================ -->
+  <div id="page-contact" class="page">
+    <div class="page-hero">
+      <img class="page-hero-img" src="images/breadcrumbs-5.jpg" alt="Contact">
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <h1 class="page-hero-title">Contact Us</h1>
+        <div class="breadcrumb">Home <span>/</span> Contact</div>
+      </div>
+    </div>
+
+    <div class="contact-layout">
+      <div class="contact-info-col">
+        <div class="section-tag">Reach us</div>
+        <h2 style="font-family:var(--serif);font-size:32px;font-weight:400;color:var(--text);margin-bottom:32px">Let's
+          do <em style="font-style:italic;color:var(--gold)">business</em></h2>
+        <div class="contact-detail-item">
+          <div class="contact-detail-label">Address</div>
+          <div class="contact-detail-value">4-A / III, Industrial Estate<br>Multan, Punjab, Pakistan</div>
+        </div>
+        <div class="contact-detail-item">
+          <div class="contact-detail-label">Phone</div>
+          <div class="contact-detail-value">
+            <a href="tel:+923008639158">+92 300 8639158</a><br>
+            <a href="tel:+923334246801">+92 333 4246801</a>
+          </div>
+        </div>
+        <div class="contact-detail-item">
+          <div class="contact-detail-label">Landline</div>
+          <div class="contact-detail-value"><a href="tel:+92616537207">+92 61 6537207</a></div>
+        </div>
+        <div class="contact-detail-item">
+          <div class="contact-detail-label">Email</div>
+          <div class="contact-detail-value">
+            <a href="mailto:mubashir@ellahifabrics.com">mubashir@ellahifabrics.com</a><br>
+            <a href="mailto:export@ellahifabrics.com">export@ellahifabrics.com</a>
+          </div>
+        </div>
+        <div class="contact-detail-item">
+          <div class="contact-detail-label">Business hours</div>
+          <div class="contact-detail-value" style="font-size:15px">Mon – Sat: 9:00 AM – 6:00 PM<br><span
+              style="font-size:12px;color:var(--text-muted)">PKT (UTC+5)</span></div>
+        </div>
+        <div class="whatsapp-strip" style="margin-top:28px">
+          <div class="whatsapp-icon">💬</div>
+          <div class="whatsapp-text"><strong>WhatsApp (Quick Response)</strong>Message us directly for faster replies
+          </div>
+          <a href="https://wa.me/923008639158" target="_blank"><button class="whatsapp-btn">Chat Now</button></a>
+        </div>
+      </div>
+
+      <div class="contact-form-col">
+        <div class="section-tag">Send a message</div>
+        <h2 style="font-family:var(--serif);font-size:28px;font-weight:400;color:var(--text);margin-bottom:32px">Request
+          a <em style="font-style:italic;color:var(--gold)">Quote</em></h2>
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name *</label>
+              <input type="text" class="form-input" placeholder="Your full name">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Company</label>
+              <input type="text" class="form-input" placeholder="Your company name">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Email Address *</label>
+              <input type="email" class="form-input" placeholder="email@company.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone / WhatsApp</label>
+              <input type="tel" class="form-input" placeholder="+1 234 567 8900">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Country</label>
+            <input type="text" class="form-input" placeholder="Your country">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Product of Interest</label>
+            <select class="form-select">
+              <option value="" disabled selected>Select a product category</option>
+              <option>Hospitality Textile</option>
+              <option>Healthcare Textile</option>
+              <option>Home Textile</option>
+              <option>Work Wear Fabric</option>
+              <option>Multiple / General Enquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message / Requirements</label>
+            <textarea class="form-textarea"
+              placeholder="Describe your requirements — quantities, specifications, target price, delivery timeline..."></textarea>
+          </div>
+          <button class="btn btn-gold" style="width:100%;justify-content:center;padding:15px"
+            onclick="handleFormSubmit()">Send Enquiry →</button>
+          <p style="font-size:11px;color:var(--text-dim);text-align:center">We respond within 24 hours on business days.
+            For urgent enquiries, please use WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+
+    <div
+      style="height:320px;background:var(--bg3);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)">
+      <div style="text-align:center">
+        <div style="font-family:var(--serif);font-size:22px;color:var(--text);margin-bottom:8px">4-A / III, Industrial
+          Estate, Multan, Punjab, Pakistan</div>
+        <a href="https://maps.google.com/?q=Industrial+Estate+Multan+Pakistan" target="_blank" class="btn btn-outline"
+          style="display:inline-flex;margin-top:12px">Open in Google Maps →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     FOOTER
+     ============================================================ -->
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-col">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+          <img src="images/lite-logo.png" alt="Ellahi Fabrics Logo"
+            style="height: 32px;">
+        </div>
+        <p class="footer-about">A family-owned manufacturer and exporter of premium textile fabrics &amp; made-ups since
+          1990. Trusted by global partners for quality, commitment and timely delivery.</p>
+        <div class="footer-socials">
+          <a href="https://wa.me/923008639158" target="_blank" class="footer-social" title="WhatsApp">💬</a>
+          <div class="footer-social" title="Email" onclick="showPage('contact')">✉</div>
+          <div class="footer-social" title="LinkedIn">in</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Company</div>
+        <div class="footer-link" onclick="showPage('about')">About Us</div>
+        <div class="footer-link" onclick="showPage('ceo')">CEO Message</div>
+        <div class="footer-link" onclick="showPage('mission')">Mission &amp; Vision</div>
+        <div class="footer-link" onclick="showPage('team')">Our Team</div>
+        <div class="footer-link" onclick="showPage('exhibitions')">Exhibitions</div>
+        <div class="footer-link" onclick="showPage('certifications')">Certifications</div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Products</div>
+        <div class="footer-link" onclick="showPage('hospitality')">Hospitality Textile</div>
+        <div class="footer-link" onclick="showPage('healthcare')">Healthcare Textile</div>
+        <div class="footer-link" onclick="showPage('home-textile')">Home Textile</div>
+        <div class="footer-link" onclick="showPage('workwear')">Work Wear Fabric</div>
+        <div class="footer-link" onclick="showPage('facilities')">Facilities</div>
+        <div class="footer-link" onclick="showPage('quality')">Quality</div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <div style="font-size:12px;color:var(--text-muted);line-height:1.9">
+          4-A / III, Industrial Estate<br>
+          Multan, Punjab, Pakistan<br><br>
+          <a href="tel:+923008639158" style="color:var(--text-muted)">+92 300 8639158</a><br>
+          <a href="tel:+923334246801" style="color:var(--text-muted)">+92 333 4246801</a><br>
+          <a href="tel:+92616537207" style="color:var(--text-muted)">+92 61 6537207</a><br><br>
+          <a href="mailto:mubashir@ellahifabrics.com" style="color:var(--gold)">mubashir@ellahifabrics.com</a><br>
+          <a href="mailto:export@ellahifabrics.com" style="color:var(--gold)">export@ellahifabrics.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2024 Ellahi Fabrics. All Rights Reserved. Multan, Pakistan.</div>
+      <div class="footer-bottom-right">
+        <span>Privacy Policy</span>
+        <span>Terms of Use</span>
+        <span>Sitemap</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCROLL TO TOP -->
+  <button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+    </svg>
+  </button>
+
+  <script>
+    // ============================================================
+    // PAGE NAVIGATION
+    // ============================================================
+    const pages = ['home', 'about', 'ceo', 'mission', 'team', 'exhibitions', 'certifications',
+      'facilities', 'quality', 'hospitality', 'healthcare', 'home-textile', 'workwear', 'contact'];
+
+    const navMap = {
+      'home': 'nav-home',
+      'about': 'nav-about', 'ceo': 'nav-about', 'mission': 'nav-about', 'team': 'nav-about', 'exhibitions': 'nav-about', 'certifications': 'nav-about',
+      'hospitality': 'nav-products', 'healthcare': 'nav-products', 'home-textile': 'nav-products', 'workwear': 'nav-products',
+      'facilities': 'nav-facilities',
+      'quality': 'nav-quality',
+      'contact': 'nav-contact'
+    };
+
+    function showPage(name) {
+      pages.forEach(p => {
+        const el = document.getElementById('page-' + p);
+        if (el) el.classList.remove('active');
+      });
+      const target = document.getElementById('page-' + name);
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+      document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active-nav'));
+      const navId = navMap[name];
+      if (navId) {
+        const navEl = document.getElementById(navId);
+        if (navEl) navEl.classList.add('active-nav');
+      }
+    }
+
+    // ============================================================
+    // MISSION TABS
+    // ============================================================
+    function showMissionTab(tab) {
+      document.querySelectorAll('.mission-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.mission-content').forEach(c => c.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+      document.getElementById('mc-' + tab).classList.add('active');
+    }
+
+    // ============================================================
+    // SCROLL TO TOP
+    // ============================================================
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('scrollTopBtn');
+      if (window.scrollY > 400) btn.classList.add('visible');
+      else btn.classList.remove('visible');
+    });
+
+    // ============================================================
+    // THEME TOGGLE
+    // ============================================================
+    function toggleTheme() {
+      const html = document.documentElement;
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcon(newTheme);
+    }
+
+    function updateThemeIcon(theme) {
+      const icon = document.getElementById('theme-icon');
+      if (theme === 'light') {
+        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />';
+      } else {
+        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l.707-.707M6.343 6.343l.707-.707M12 7a5 5 0 100 10 5 5 0 000-10z" />';
+      }
+    }
+
+    // Initialize Theme
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    updateThemeIcon(savedTheme);
+
+    function handleFormSubmit() {
+      const name = document.querySelector('input[placeholder="Your full name"]').value;
+      const email = document.querySelector('input[placeholder="email@company.com"]').value;
+      const product = document.querySelector('.form-select').value;
+      const message = document.querySelector('.form-textarea').value;
+      
+      if(!name || !email) {
+        alert('Please provide your name and email address.');
+        return;
+      }
+
+      const subject = `Enquiry: ${product} - From ${name}`;
+      const body = `Name: ${name}\nEmail: ${email}\nProduct: ${product}\n\nMessage:\n${message}`;
+      
+      window.location.href = `mailto:export@ellahifabrics.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      
+      alert('Thank you! Your email client has been opened to send the enquiry.\n\nOur team will get back to you within 24 hours.');
+    }
+  </script>
+</body>
+
+</html>
